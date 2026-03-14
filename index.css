@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Makiba Industrial B2B Design System
+   - Primary font: Inter (400 body, 500 UI, 600 section headers, 700 hero)
+   - Makiba Blue primary (#1F5FBF)
+   - Steel/graphite neutral tones
+   - 8pt spacing system (all spacing multiples of 8px, 4px for micro)
+   - Clean enterprise typography
+*/
+
+@layer base {
+  :root {
+    /* Background white: #FFFFFF */
+    --background: 0 0% 100%;
+    /* Primary text: #1A1F24 */
+    --foreground: 213 15% 12%;
+
+    /* Cards on white */
+    --card: 0 0% 100%;
+    --card-foreground: 213 15% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 15% 12%;
+
+    /* Primary blue: #1F5FBF (hover #184FA3) */
+    --primary: 216 72% 44%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 216 75% 37%;
+
+    /* Secondary background: #E6E9ED */
+    --secondary: 214 14% 91%;
+    --secondary-foreground: 213 15% 12%;
+
+    /* Accent for highlights */
+    --accent: 214 14% 91%;
+    --accent-foreground: 216 72% 37%;
+
+    /* Muted text: #9AA4B2 */
+    --muted: 214 14% 95%;
+    --muted-foreground: 213 12% 65%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders: #D6DCE3 */
+    --border: 213 16% 86%;
+    --input: 213 16% 86%;
+    --ring: 216 72% 44%;
+
+    --radius: 0.375rem;
+
+    /* Custom industrial colors */
+    /* Secondary text: #5F6B7A */
+    --steel: 213 13% 43%;
+    /* Primary text: #1A1F24 */
+    --graphite: 213 15% 12%;
+    /* Muted text: #9AA4B2 */
+    --iron: 213 12% 65%;
+    /* Lighter muted */
+    --slate: 213 14% 78%;
+    /* Primary blue: #1F5FBF */
+    --makiba-blue: 216 72% 44%;
+    /* Badge bg: #EEF1F4 */
+    --makiba-blue-light: 213 18% 95%;
+    /* Primary hover: #184FA3 */
+    --makiba-blue-dark: 216 75% 37%;
+    --success: 142 76% 36%;
+    /* Badge text: #3F4A59 */
+    --badge-text: 216 17% 30%;
+
+    /* Surface colors for layered backgrounds */
+    /* Hero/search background: #F4F6F8 */
+    --surface-hero: 210 18% 97%;
+    /* White for elevated cards */
+    --surface-elevated: 0 0% 100%;
+    /* Secondary background: #E6E9ED */
+    --surface-section: 214 14% 91%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 213 15% 12%;
+    --sidebar-primary: 216 72% 44%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 14% 91%;
+    --sidebar-accent-foreground: 213 15% 12%;
+    --sidebar-border: 213 16% 86%;
+    --sidebar-ring: 216 72% 44%;
+  }
+
+  .dark {
+    --background: 213 15% 7%;
+    --foreground: 210 12% 94%;
+
+    --card: 213 15% 10%;
+    --card-foreground: 210 12% 94%;
+
+    --popover: 213 15% 10%;
+    --popover-foreground: 210 12% 94%;
+
+    --primary: 216 72% 50%;
+    --primary-foreground: 213 15% 7%;
+    --primary-hover: 216 72% 44%;
+
+    --secondary: 213 14% 14%;
+    --secondary-foreground: 210 12% 94%;
+
+    --accent: 216 40% 18%;
+    --accent-foreground: 216 72% 70%;
+
+    --muted: 213 14% 14%;
+    --muted-foreground: 213 12% 55%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 14% 16%;
+    --input: 213 14% 16%;
+    --ring: 216 72% 50%;
+
+    --steel: 213 12% 55%;
+    --graphite: 210 12% 94%;
+    --iron: 213 10% 45%;
+    --slate: 213 12% 32%;
+    --badge-text: 213 12% 75%;
+    --surface-hero: 213 15% 9%;
+    --surface-elevated: 213 15% 12%;
+    --surface-section: 213 15% 7%;
+
+    --sidebar-background: 213 15% 10%;
+    --sidebar-foreground: 210 12% 94%;
+    --sidebar-primary: 216 72% 50%;
+    --sidebar-primary-foreground: 213 15% 7%;
+    --sidebar-accent: 213 14% 14%;
+    --sidebar-accent-foreground: 210 12% 94%;
+    --sidebar-border: 213 14% 16%;
+    --sidebar-ring: 216 72% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-weight: 400;
+  }
+
+  /* Headings use Inter with tight letter-spacing */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans tracking-tight;
+  }
+
+  h1 {
+    @apply font-bold; /* 700 for hero */
+  }
+
+  h2 {
+    @apply font-semibold; /* 600 for section headers */
+  }
+
+  h3, h4, h5, h6 {
+    @apply font-semibold; /* 600 for subsection headers */
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Enterprise industrial gradients */
+  .industrial-gradient {
+    background: linear-gradient(135deg, hsl(213 15% 12%) 0%, hsl(213 14% 20%) 100%);
+  }
+
+  .steel-gradient {
+    background: linear-gradient(180deg, hsl(210 18% 97%) 0%, hsl(214 14% 91%) 100%);
+  }
+
+  .makiba-gradient {
+    background: linear-gradient(135deg, hsl(216 72% 44%) 0%, hsl(216 75% 37%) 100%);
+  }
+
+  /* Hero background: #F4F6F8 with industrial texture */
+  .hero-industrial {
+    background-color: hsl(210 18% 97%);
+    background-image:
+      linear-gradient(180deg, hsl(210 18% 97%) 0%, hsl(214 14% 94%) 100%);
+    position: relative;
+  }
+
+  .hero-industrial::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Cpath d='M0 30h60M30 0v60' stroke='%235F6B7A' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* Subtle grid pattern for sections */
+  .grid-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h1v40H0zM39 0h1v40h-1zM0 0h40v1H0zM0 39h40v1H0z' fill='%235F6B7A' fill-opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  .blue-glow {
+    box-shadow: 0 0 40px -10px hsl(216 72% 44% / 0.25);
+  }
+
+  /* Enhanced card hover for enterprise feel */
+  .card-hover {
+    @apply transition-all duration-200;
+  }
+
+  .card-hover:hover {
+    box-shadow: 0 8px 24px -8px hsl(213 15% 12% / 0.10), 0 2px 8px -2px hsl(213 15% 12% / 0.06);
+    transform: translateY(-2px);
+  }
+
+  /* Enterprise badge style */
+  .enterprise-badge {
+    @apply bg-makiba-blue-light text-makiba-blue-dark border border-primary/15;
+  }
+
+  /* Certification badge - Badge bg: #EEF1F4, text: #3F4A59 */
+  .cert-badge {
+    background-color: hsl(213 18% 95%);
+    color: hsl(216 17% 30%);
+    @apply border border-border text-xs font-medium;
+  }
+
+  /* Search bar prominent style */
+  .search-prominent {
+    @apply border-2 border-border bg-white shadow-sm;
+  }
+
+  .search-prominent:focus-within {
+    @apply border-primary shadow-md;
+    box-shadow: 0 4px 16px -4px hsl(216 72% 44% / 0.15);
+  }
+}
